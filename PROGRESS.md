@@ -399,3 +399,60 @@ structurally real.
     it. When real data arrives and a site genuinely has two uplinks, blast radius has to
     become "what has no remaining path to a core", which is a different and correct
     computation. Do not paper over this with a second `uplink2` column.
+
+---
+
+## 2026-08-13 (later) — first commit, and something to actually look at
+
+**Caught a PII problem in the last second before it became permanent.** Staging everything
+for the initial commit, a scan of the staged tree turned up **1,952 real email addresses** in
+`data/archive/2024-*.json`. That data is *published* by Burning Man, so it felt safe, but two
+things make committing it a mistake: this repo goes public after Aug 30, and git history is
+permanent — a later `rm` does not remove it, only a history rewrite does. The archive is one
+command to re-download, so versioning it bought nothing and risked everything.
+
+`data/archive/` is now ignored alongside `data/raw/`. The initial commit went in clean: 192
+files, zero email addresses in the staged tree, verified rather than assumed. The lesson is
+that the *only* cheap moment to get this right is before the first commit, and this project
+happened to still be at that moment. It will not be again.
+
+**S1-6 done properly rather than deferred.** `tools/export_web.py` runs the field whitelist
+at the boundary where data leaves the machine. Not at ingest — that forces a re-fetch every
+time we want a field back. Not at render — by then the PII is in the artifact. The export
+drops `contact_email`, `hometown`, `contact`, `url`, `donation_link` and `images`, then
+*asserts* the output is clean and refuses to write if anything survives. It also redacts
+addresses participants typed into their own free-text descriptions, which a field whitelist
+by definition cannot catch.
+
+**S1-11, new: the city browser.** The answer to "is there anything I can poke around in yet".
+`./bin/serve-web.sh` → localhost:8765.
+
+- Pan/zoom map drawn from `layout-2026.json` in the same ENU frame as everything else.
+- 1,184 camps, 315 art, 2,615 events / 5,281 occurrences, searchable.
+- Click anything for detail, including every event hosted there.
+- A scrubber across the nine days that lights up whatever is happening at that moment —
+  which is the first real look at S6-1's claim that the events endpoint can be a quest log.
+- Network overlay, disabled until real site data exists rather than showing placeholders.
+
+Export is 1.9 MB. Six camps and eighteen art pieces still fail to place; 97 events resolve to
+no position because their host is neither a camp nor an art piece.
+
+**Verification, and its limit.** The JS projection is a hand port of `Layout.polar`, which is
+exactly the kind of duplication that rots silently — a map that is wrong by a constant offset
+looks completely fine. So it is cross-checked numerically against the Python over seven
+positions and agrees to 0.53 µm. The render path was also executed under Node against a
+recording canvas stub over the real dataset: no runtime errors, and the draw-call counts
+cross-check (50 landmarks × 2 frames = 102 `fillText`).
+
+What that does *not* prove is that it looks right. Headless Chromium is blocked by the
+sandbox, so nobody has actually looked at a pixel of it yet.
+
+**Open problems** — 11–15 as before. Plus:
+
+16. The web projection is duplicated logic. It is tested now, but the right fix eventually is
+    to emit the derived geometry from Python into the export and have the JS draw rather than
+    compute. Two implementations of one projection is a standing liability.
+17. Nobody has visually confirmed the browser renders correctly. Logic is verified; appearance
+    is not.
+18. 97 events have no resolvable position, and 6 camps / 18 art still do not place. Small, but
+    S1-8's validator should name every one of them rather than counting them.
