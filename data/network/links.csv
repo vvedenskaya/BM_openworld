@@ -1,0 +1,22 @@
+# Backhaul links. One row per radio link between two sites in sites.csv.
+#
+# You do NOT need to supply azimuths: for a point-to-point link both ends are computed
+# from the site positions, which is more accurate than reading a compass on a mast.
+#
+# role          isp_handoff | cross_city | distribution | station
+#               isp_handoff  fiber or radio arriving from the WAN team out of Gerlach
+#               cross_city   core to core, the links that keep BRC whole if one core drops
+#               distribution primary tower -> secondary tower
+#               station      tower -> point of use. Most links are these.
+# band_ghz      5, 6, 11, 24, 60 ... drives the Fresnel check
+# antenna       dish_300 | dish_600 | dish_900 | sector_90 | sector_120 | horn | omni
+#               the number is dish diameter in mm; it selects the model that gets placed
+# capacity_mbps provisioned or measured, whichever you have
+# status        up | down | degraded | planned | decommissioned
+# redundant     yes if losing this link has an automatic alternate path. Blank means a
+#               single point of failure, and the tool will say so.
+#
+# Rows referencing EXAMPLE- sites are placeholders. Delete them.
+link_id,site_a,site_b,role,band_ghz,antenna_a,antenna_b,capacity_mbps,status,redundant,notes
+EXAMPLE-LNK-01,EXAMPLE-TWR-NOC,EXAMPLE-TWR-9,distribution,11,dish_600,dish_600,1000,up,,replace me
+EXAMPLE-LNK-02,EXAMPLE-TWR-9,EXAMPLE-POU-ESD9,station,5,sector_90,dish_300,300,up,,replace me

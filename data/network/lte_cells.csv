@@ -1,0 +1,28 @@
+# Private LTE cells. New for 2026: 6 cells on 5 towers, Band 48 (CBRS).
+#
+# This layer behaves as the opposite of backhaul, which is why it is modelled separately
+# rather than as another kind of link:
+#   backhaul  point to point, fixed, aimed, high bandwidth, serves a STRUCTURE
+#   LTE       wide area, mobile, low bandwidth, congestion limited, serves a DEVICE
+#
+# Numbers from the team's training deck, and they are unusually game-legible:
+#   max_users            128 simultaneous authenticated. The 129th is told to go elsewhere.
+#   capacity             ~80 down / 20 up Mbps aggregate, SHARED across everyone on the cell
+#   per-user cap         ~5 down / 2 up Mbps, system enforced, so one download cannot
+#                        starve the cell
+#   total SIMs issued    <300 — about 200 staff, under 100 on generators and battery
+#                        telemetry. Deliberately under capacity so roaming never oversubscribes.
+#
+# Coverage reaches most outdoor locations in the greater BRC area including outside the
+# trash fence, and does NOT penetrate metal containers — which is by design, because a
+# metal container is an excellent POU (it has power and it does not move) and devices
+# inside one hand off to wifi, freeing the cell.
+#
+# az_deg / beamwidth_deg   sector aim. 360 for omni. Unlike backhaul this cannot be
+#                          computed from geometry, because a cell aims at an area rather
+#                          than at a peer — so it has to be recorded.
+#
+# Rows starting EXAMPLE- are placeholders. Delete them.
+cell_id,site_id,band,az_deg,beamwidth_deg,max_users,cap_down_mbps,cap_up_mbps,user_cap_down_mbps,user_cap_up_mbps,notes
+EXAMPLE-LTE-1,EXAMPLE-TWR-NOC,b48,45,120,128,80,20,5,2,replace me
+EXAMPLE-LTE-2,EXAMPLE-TWR-9,b48,270,120,128,80,20,5,2,replace me

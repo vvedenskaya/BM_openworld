@@ -1,0 +1,640 @@
+{
+  "_source": {
+    "gis": "burningmantech/innovate-GIS-data 2026/GeoJSON",
+    "street_names": "burningman.org 2026 Black Rock City Plan",
+    "generated_by": "tools/make_layout.py",
+    "centre_from": "least-squares fit of all 12 ring streets",
+    "ring_fit_scatter_cm": 1.6,
+    "worst_circle_residual_cm": 3.8
+  },
+  "center": {
+    "type": "Feature",
+    "properties": {
+      "ref": "golden_spike",
+      "name": "The Man"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -119.2078842,
+        40.7832477
+      ]
+    }
+  },
+  "fence_distance": 8284,
+  "bearing": 45.0,
+  "road_width": 40,
+  "dmz": {
+    "distance": 5600,
+    "depth": 700,
+    "segments": [
+      [
+        "10:37",
+        "11:07"
+      ]
+    ]
+  },
+  "center_camp": {
+    "distance": 2997,
+    "cafe_plaza_radius": 260
+  },
+  "cStreets": [
+    {
+      "distance": 2500,
+      "segments": [
+        [
+          "2:00",
+          "5:35"
+        ],
+        [
+          "6:25",
+          "10:00"
+        ]
+      ],
+      "ref": "esplanade",
+      "name": "Esplanade",
+      "width": 40
+    },
+    {
+      "distance": 2935,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "a",
+      "name": "Ararat",
+      "width": 30
+    },
+    {
+      "distance": 3215,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "b",
+      "name": "Bodhi",
+      "width": 30
+    },
+    {
+      "distance": 3495,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "c",
+      "name": "Ceiba",
+      "width": 30
+    },
+    {
+      "distance": 3775,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "d",
+      "name": "Delphi",
+      "width": 30
+    },
+    {
+      "distance": 4060,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "e",
+      "name": "Eternal",
+      "width": 40
+    },
+    {
+      "distance": 4545,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "f",
+      "name": "Fulcrum",
+      "width": 30
+    },
+    {
+      "distance": 4825,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "g",
+      "name": "Great Oak",
+      "width": 30
+    },
+    {
+      "distance": 5105,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "h",
+      "name": "Heiau",
+      "width": 30
+    },
+    {
+      "distance": 5385,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "i",
+      "name": "Iroko",
+      "width": 30
+    },
+    {
+      "distance": 5565,
+      "segments": [
+        [
+          "2:30",
+          "9:30"
+        ]
+      ],
+      "ref": "j",
+      "name": "Jiba",
+      "width": 30
+    },
+    {
+      "distance": 5755,
+      "segments": [
+        [
+          "2:00",
+          "10:00"
+        ]
+      ],
+      "ref": "k",
+      "name": "Kundalini",
+      "width": 50
+    }
+  ],
+  "tStreets": [
+    {
+      "refs": [
+        "2:00",
+        "2:30",
+        "3:30",
+        "4:00",
+        "4:30",
+        "5:00",
+        "5:30",
+        "6:30",
+        "7:00",
+        "7:30",
+        "8:00",
+        "8:30",
+        "9:30",
+        "10:00"
+      ],
+      "segments": [
+        [
+          "esplanade",
+          "k"
+        ]
+      ],
+      "width": 40
+    },
+    {
+      "refs": [
+        "3:45",
+        "4:15",
+        "4:45",
+        "5:15",
+        "6:45",
+        "7:15",
+        "7:45",
+        "8:15"
+      ],
+      "segments": [
+        [
+          "f",
+          "k"
+        ]
+      ],
+      "width": 20
+    },
+    {
+      "refs": [
+        "2:15",
+        "2:45",
+        "3:15",
+        "5:45",
+        "6:15",
+        "8:45",
+        "9:15",
+        "9:45"
+      ],
+      "segments": [
+        [
+          "f",
+          "k"
+        ]
+      ],
+      "width": 40
+    },
+    {
+      "refs": [
+        "3:00",
+        "6:00",
+        "9:00"
+      ],
+      "segments": [
+        [
+          0,
+          "k"
+        ]
+      ],
+      "width": 40
+    },
+    {
+      "refs": [
+        "12:00"
+      ],
+      "segments": [
+        [
+          0,
+          "esplanade"
+        ]
+      ],
+      "width": 40
+    }
+  ],
+  "plazas": [
+    {
+      "name": "3:00 & G Plaza",
+      "time": "3:00",
+      "distance": "g",
+      "diameter": 200
+    },
+    {
+      "name": "4:30 & G Plaza",
+      "time": "4:30",
+      "distance": "g",
+      "diameter": 200
+    },
+    {
+      "name": "6:00 & G Plaza",
+      "time": "6:00",
+      "distance": "g",
+      "diameter": 200
+    },
+    {
+      "name": "7:30 & G Plaza",
+      "time": "7:30",
+      "distance": "g",
+      "diameter": 200
+    },
+    {
+      "name": "9:00 & G Plaza",
+      "time": "9:00",
+      "distance": "g",
+      "diameter": 200
+    },
+    {
+      "name": "9:00 & B Plaza",
+      "time": "9:00",
+      "distance": "b",
+      "diameter": 200
+    },
+    {
+      "name": "7:30 & B Plaza",
+      "time": "7:30",
+      "distance": "b",
+      "diameter": 200
+    },
+    {
+      "name": "4:30 & B Plaza",
+      "time": "4:30",
+      "distance": "b",
+      "diameter": 200
+    },
+    {
+      "name": "3:00 & B Plaza",
+      "time": "3:00",
+      "distance": "b",
+      "diameter": 200
+    },
+    {
+      "name": "Center Camp Plaza",
+      "time": "6:00",
+      "distance": 2997,
+      "diameter": 520
+    },
+    {
+      "name": "2:00 & B Plaza",
+      "time": "2:05",
+      "distance": "b",
+      "diameter": 267
+    },
+    {
+      "name": "10:00 & B Plaza",
+      "time": "9:55",
+      "distance": "b",
+      "diameter": 266
+    }
+  ],
+  "portals": [
+    {
+      "name": "300 Portal",
+      "time": "3:00",
+      "distance": 2500,
+      "ref": "300portal"
+    },
+    {
+      "name": "430 Portal",
+      "time": "4:30",
+      "distance": 2500,
+      "ref": "430portal"
+    },
+    {
+      "name": "600 Portal",
+      "time": "6:00",
+      "distance": 2243,
+      "ref": "600portal"
+    },
+    {
+      "name": "730 Portal",
+      "time": "7:30",
+      "distance": 2500,
+      "ref": "730portal"
+    },
+    {
+      "name": "900 Portal",
+      "time": "9:00",
+      "distance": 2500,
+      "ref": "900portal"
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "10 & B Plaza",
+      "time": "9:55",
+      "distance": 3216
+    },
+    {
+      "name": "1200 Promenade",
+      "time": "12:00",
+      "distance": 1250
+    },
+    {
+      "name": "2 & B Plaza",
+      "time": "2:05",
+      "distance": 3216
+    },
+    {
+      "name": "3 & B Plaza",
+      "time": "3:00",
+      "distance": 3215
+    },
+    {
+      "name": "3 & G Plaza",
+      "time": "3:00",
+      "distance": 4825
+    },
+    {
+      "name": "300 Promenade",
+      "time": "3:00",
+      "distance": 1240
+    },
+    {
+      "name": "430 & B Plaza",
+      "time": "4:30",
+      "distance": 3215
+    },
+    {
+      "name": "430 & G Plaza",
+      "time": "4:30",
+      "distance": 4825
+    },
+    {
+      "name": "6 & G Plaza",
+      "time": "6:00",
+      "distance": 4825
+    },
+    {
+      "name": "600 Promenade",
+      "time": "6:00",
+      "distance": 1122
+    },
+    {
+      "name": "730 & B Plaza",
+      "time": "7:30",
+      "distance": 3215
+    },
+    {
+      "name": "730 & G Plaza",
+      "time": "7:30",
+      "distance": 4825
+    },
+    {
+      "name": "9 & B Plaza",
+      "time": "9:00",
+      "distance": 3215
+    },
+    {
+      "name": "9 & G Plaza",
+      "time": "9:00",
+      "distance": 4825
+    },
+    {
+      "name": "900 Promenade",
+      "time": "9:00",
+      "distance": 1250
+    },
+    {
+      "name": "Airport",
+      "time": "4:38",
+      "distance": 8294
+    },
+    {
+      "name": "Arctica Center Camp",
+      "time": "6:17",
+      "distance": 3054
+    },
+    {
+      "name": "Arctica Outpost",
+      "time": "6:14",
+      "distance": 5655
+    },
+    {
+      "name": "Artery",
+      "time": "6:18",
+      "distance": 2391
+    },
+    {
+      "name": "BLM LE Substation",
+      "time": "5:09",
+      "distance": 2545
+    },
+    {
+      "name": "Box Office",
+      "time": "6:19",
+      "distance": 9443
+    },
+    {
+      "name": "Burner Express Bus Depot",
+      "time": "6:07",
+      "distance": 5465
+    },
+    {
+      "name": "Census Checkpoint",
+      "time": "5:58",
+      "distance": 7968
+    },
+    {
+      "name": "Center Camp",
+      "time": "6:00",
+      "distance": 3027
+    },
+    {
+      "name": "Center Camp Plaza",
+      "time": "6:00",
+      "distance": 3027
+    },
+    {
+      "name": "D Lot",
+      "time": "6:15",
+      "distance": 9042
+    },
+    {
+      "name": "Deep-Playa Music Zone (DMZ)",
+      "time": "10:52",
+      "distance": 5924
+    },
+    {
+      "name": "Deep-Playa Music Zone 2 (DMZ2)",
+      "time": "2:00",
+      "distance": 6751
+    },
+    {
+      "name": "Department of Mutant Vehicles (DMV)",
+      "time": "5:48",
+      "distance": 2012
+    },
+    {
+      "name": "ESD Station 3",
+      "time": "3:02",
+      "distance": 3560
+    },
+    {
+      "name": "ESD Station 6",
+      "time": "5:15",
+      "distance": 2545
+    },
+    {
+      "name": "ESD Station 9",
+      "time": "9:02",
+      "distance": 3560
+    },
+    {
+      "name": "Gate Actual",
+      "time": "6:18",
+      "distance": 8981
+    },
+    {
+      "name": "Greeters",
+      "time": "6:00",
+      "distance": 6866
+    },
+    {
+      "name": "HEaT",
+      "time": "5:23",
+      "distance": 2720
+    },
+    {
+      "name": "Hell Station",
+      "time": "9:30",
+      "distance": 6258
+    },
+    {
+      "name": "Ice Cubed Arctica 3",
+      "time": "2:58",
+      "distance": 4985
+    },
+    {
+      "name": "Ice Nine Arctica",
+      "time": "8:58",
+      "distance": 4976
+    },
+    {
+      "name": "Media Mecca",
+      "time": "6:27",
+      "distance": 2742
+    },
+    {
+      "name": "Playa Info",
+      "time": "5:42",
+      "distance": 2427
+    },
+    {
+      "name": "Rampart",
+      "time": "5:15",
+      "distance": 2720
+    },
+    {
+      "name": "Ranger HQ",
+      "time": "6:36",
+      "distance": 2646
+    },
+    {
+      "name": "Ranger Station Berlin",
+      "time": "2:58",
+      "distance": 3559
+    },
+    {
+      "name": "Ranger Station Tokyo",
+      "time": "8:58",
+      "distance": 3585
+    },
+    {
+      "name": "Recycle Camp",
+      "time": "5:34",
+      "distance": 2701
+    },
+    {
+      "name": "The Man",
+      "time": "4:07",
+      "distance": 0
+    },
+    {
+      "name": "The Temple",
+      "time": "12:00",
+      "distance": 2500
+    },
+    {
+      "name": "Walk-In Camp",
+      "time": "3:59",
+      "distance": 6498
+    },
+    {
+      "name": "Will Call Lot",
+      "time": "6:22",
+      "distance": 9719
+    },
+    {
+      "name": "Yellow Bike Project",
+      "time": "5:27",
+      "distance": 3864
+    }
+  ]
+}

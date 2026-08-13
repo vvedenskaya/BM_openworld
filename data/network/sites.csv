@@ -1,0 +1,46 @@
+# BRC network sites. One row per physical location that carries network equipment.
+#
+# TIER — the real architecture, from the team's own training deck. Blast radius follows
+# from this, so get it right and everything downstream is free:
+#   core             the only places traffic can gateway to the public internet. Aggregate
+#                    ISP handoffs and cross-city links; host DNS, DHCP, app servers.
+#                    2026: NOC, BIZ, and a smaller one at ESD MRS for 911 + Bearcom voice.
+#   primary_tower    colocated with a core. Hosts primary backhaul out to POUs and to
+#                    secondary towers.
+#   secondary_tower  fed by one or more primaries, re-sends to POUs too distant to reach a
+#                    primary directly. 2026: Tower 3, Tower 9, Airport, Box, HEAT.
+#   pou              point of use — where the users are. Backhaul station radio, a switch,
+#                    and one or more wifi APs. ~200 of these.
+#
+# Towers do NOT emit participant wifi. Access points live at points of use. If you are
+# about to write an AP on a tower row, it is a POU.
+#
+# UPLINK — the site_id this one is fed by. Blank for a core. This column is what builds
+# the dependency tree, and the tree is what turns "a link dropped" into "these fourteen
+# places went dark, two of them medical".
+#
+# POSITION — fill in ONE, whichever you already have:
+#   location_string   playa address: "5:30 & Esplanade", "7:30 B Plaza @ 3:00", "9:00 Portal"
+#   lat, lon          WGS84 decimal degrees
+#   hour,minute,dist_ft   polar from the Man
+#
+# mast_height_m   ANTENNA height above ground, not the structure. On flat ground this is
+#                 the only thing deciding whether a link closes. Estimate and say so.
+# structure       scaffold | rohn_25g | trailer_mast | container | camp_roof | ground | vehicle
+# power           generator | solar | battery | shore | grid
+#
+# CRITICALITY — drives urgency, and it is not invented: the deck says many of these
+# services are required by the BLM permit for the event to happen at all.
+#   life_safety      fire, medical, ICU, pharmacy, ESD, 911, air traffic control
+#   event_critical   box office, traffic ops, perimeter radar, gate, airport ops
+#   operations       DPW, fuel, utilities, DMV, HEAT, inventory
+#   participant      public wifi, BMIR, webcast
+#
+# customers       semicolon-separated, free text. What actually goes dark if this does.
+#
+# Rows starting EXAMPLE- are placeholders showing the format. Delete them; the tool warns.
+site_id,name,tier,uplink,location_string,lat,lon,hour,minute,dist_ft,mast_height_m,structure,power,criticality,customers,notes
+EXAMPLE-CORE-NOC,NOC Core,core,,5:15 & Esplanade,,,,,,,container,generator,event_critical,ISP handoff; DNS; DHCP,replace me
+EXAMPLE-TWR-NOC,NOC Primary Tower,primary_tower,EXAMPLE-CORE-NOC,5:15 & Esplanade,,,,,,18,scaffold,generator,event_critical,,replace me
+EXAMPLE-TWR-9,Tower 9,secondary_tower,EXAMPLE-TWR-NOC,9:00 & G,,,,,,12,rohn_25g,solar,event_critical,,replace me
+EXAMPLE-POU-ESD9,ESD Station 9,pou,EXAMPLE-TWR-9,9:02 & C,,,,,,4,container,generator,life_safety,ESD dispatch; medical clinic,replace me

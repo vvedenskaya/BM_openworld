@@ -1,0 +1,53 @@
+# Secrets — never commit.
+# Deny every env file, then re-allow the blank templates by name. Safer than
+# listing the ones we happen to know about: a new secret file is ignored by
+# default rather than tracked by default.
+*.env
+.env
+.env.*
+keys.env
+.aaabench-keys.env
+*.key
+*.pem
+!*.env.example
+!.env.example
+
+# Embargoed / PII-bearing API responses. Raw fetches stay local, always.
+data/raw/
+**/camp-location.json
+**/*-mocked.json
+
+# The public archive is *published* by Burning Man, but it still carries
+# contact_email and hometown for real people — 1,952 addresses in the 2024 files
+# alone. Git history is permanent, so a PII commit cannot be undone by a later
+# delete, only by a history rewrite. The archive is re-downloadable in one command
+# (tools/bm_fetch.py), so versioning it buys nothing and risks everything.
+data/archive/
+
+# Photo reference. Heavy, and it depicts real staff infrastructure — stays local.
+reference/
+!reference/README.md
+
+# Python
+.venv/
+__pycache__/
+build/
+
+# Unreal
+Playa/Binaries/
+Playa/Build/
+Playa/DerivedDataCache/
+Playa/Intermediate/
+Playa/Saved/
+Playa/Content/
+*.uproject.bak
+*.uproject.failed
+
+# Harness runtime
+session-*.log
+*.log
+.last-session-id
+assets_src/
+
+# macOS
+.DS_Store
