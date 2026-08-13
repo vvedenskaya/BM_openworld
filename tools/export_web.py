@@ -32,6 +32,9 @@ OUT = ROOT / "web" / "data"
 
 CAMP_FIELDS = ("uid", "name", "description", "landmark", "location_string")
 ART_FIELDS = ("uid", "name", "description", "artist", "category", "program", "location_string")
+DIM_RE = re.compile(r"(\d+)\s*\+?\s*[x×]\s*(\d+)", re.I)
+HEIGHT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:ft|foot|feet|')\b", re.I)
+CLOCK_RE = re.compile(r"^\d{1,2}:\d{2}$")
 EVENT_FIELDS = ("uid", "title", "description", "print_description", "event_type",
                 "hosted_by_camp", "located_at_art", "other_location", "all_day")
 
@@ -50,6 +53,22 @@ def _pick(rec: dict, fields: tuple[str, ...]) -> dict:
     return {k: rec.get(k) for k in fields if rec.get(k) not in (None, "")}
 
 
+def _dims_m(text: str | None) -> tuple[float, float] | None:
+    """Frontage × depth in metres, from a playa '150 x 100' string (feet)."""
+    m = DIM_RE.search(text or "")
+    if not m:
+        return None
+    return round(int(m.group(1)) * 0.3048, 1), round(int(m.group(2)) * 0.3048, 1)
+
+
+def _art_height_m(description: str | None) -> float:
+    """Best height we can read from the artist's own words. Default 8 m."""
+    m = HEIGHT_RE.search(description or "")
+    if not m:
+        return 8.0
+    return round(min(max(float(m.group(1)) * 0.3048, 3.0), 40.0), 1)
+
+
 def export(year: int) -> dict:
     layout = Layout.load(ROOT / f"vendor/brc/layout-{year}.json")
     coder = Geocoder(layout)
@@ -65,6 +84,14 @@ def export(year: int) -> dict:
             unplaced.append(c.get("name") or c.get("uid"))
             continue
         rec["x"], rec["y"] = round(p.x, 1), round(p.y, 1)
+        loc = c.get("location") or {}
+        dims = _dims_m(loc.get("dimensions"))
+        if dims:
+            rec["w"], rec["d"] = dims
+        # Frontage on a clock street means the long edge runs radial; on a ring
+        # street it runs tangential. The 3D city uses this to face camps at the Man.
+        frontage = str(loc.get("frontage") or "")
+        rec["radial"] = 1 if CLOCK_RE.match(frontage) else 0
         camps.append(rec)
 
     art, art_unplaced = [], []
@@ -90,6 +117,7 @@ def export(year: int) -> dict:
             art_unplaced.append(a.get("name") or a.get("uid"))
             continue
         rec["x"], rec["y"] = round(p.x, 1), round(p.y, 1)
+        rec["h"] = _art_height_m(a.get("description"))
         art.append(rec)
 
     # Events resolve to a position through their host, which is the whole reason the

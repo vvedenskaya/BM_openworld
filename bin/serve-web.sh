@@ -13,6 +13,6 @@ if [ ! -f web/data/city-2026.json ]; then
   "$PY" tools/export_web.py --year 2026
 fi
 
-echo "Black Rock City 2026 → http://localhost:${PORT}/"
-echo "ctrl-c to stop"
+echo "Black Rock City 2026 (WebGL) → http://localhost:${PORT}/"
+echo "drag orbit · WASD walk · click a camp · R overhead"
 exec "$PY" -m http.server "$PORT" --directory web

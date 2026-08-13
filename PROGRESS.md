@@ -456,3 +456,26 @@ sandbox, so nobody has actually looked at a pixel of it yet.
     is not.
 18. 97 events have no resolvable position, and 6 camps / 18 art still do not place. Small, but
     S1-8's validator should name every one of them rather than counting them.
+
+---
+
+## 2026-08-13 (evening) — WebGL 3D city on the laptop that cannot run Unreal
+
+The Intel Mac cannot run UE 5.8. Rather than wait on hardware, the existing 2D
+browser is now a 3D city in the same ENU frame, served the same way
+(`./bin/serve-web.sh` → localhost:8765). Three.js r160 is vendored under
+`web/vendor/` so this works on playa with no CDN.
+
+What you should see from the spawn at 7:30 & Esplanade: the Man ahead, a
+horseshoe of camp boxes with real frontage×depth (1,174 of 1,184 camps had
+dimensions in the API), ring and radial streets as ground ribbons, art as
+cyan pillars scaled from heights mentioned in their descriptions, and dust
+fog. Scrub the week and the sun moves; night makes art and live events glow.
+Amber dots are whatever is happening at that moment.
+
+Walk with WASD, orbit with drag, click a camp, R for overhead.
+
+This is a blockout, not a game. Shade structures are boxes, the Man is three
+primitives, there is no dust devil and no bike. It is the thing that can run
+on this machine and be shared as a URL later, and it is built from the same
+data the Unreal world will use when there is a machine that can hold it.
